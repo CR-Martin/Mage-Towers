@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dmcbltww7dxn3"]
+
+[ext_resource type="PackedScene" uid="uid://d2lp2uehucve" path="res://Objects/character_body_3d.tscn" id="1_dy7l8"]
+[ext_resource type="Script" uid="uid://b5yv7ptypxxfs" path="res://Objects/Testing/towerSpawn.gd" id="2_qx83g"]
+[ext_resource type="PackedScene" uid="uid://dt6xv4gese7fs" path="res://Objects/Testing/economy_manager.tscn" id="3_f2edh"]
+[ext_resource type="Script" uid="uid://b7t6p032gtcsb" path="res://Objects/Testing/economy_manager.gd" id="4_ivfrw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_qgh65"]
+
+[node name="GameLevel" type="Node3D" unique_id=1902196039]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=119966129]
+transform = Transform3D(1, 0, 0, 0, -0.05508963, 0.9984814, 0, -0.9984814, -0.05508963, 0, 3.0624392, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=249031223 instance=ExtResource("1_dy7l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62277937, 1.8389738, 0.27877355)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1150161016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2908449, 5.7107353)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=972576739]
+transform = Transform3D(10.57756, 0, 0, 0, 1, 0, 0, 0, 10.003185, 0, 0, 0)
+use_collision = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=693781868]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=926572987]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="CanvasLayer/Control" unique_id=1057621082]
+layout_mode = 0
+offset_right = 131.0
+offset_bottom = 45.0
+script = ExtResource("2_qx83g")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1915732001]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_qgh65")
+
+[node name="Economy manager" parent="." unique_id=40842539 instance=ExtResource("3_f2edh")]
+script = ExtResource("4_ivfrw")
+
+[connection signal="button_up" from="CanvasLayer/Control/Button" to="CharacterBody3D" method="_on_button_button_up"]

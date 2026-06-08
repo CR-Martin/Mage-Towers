@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2lp2uehucve"]
+
+[ext_resource type="Script" uid="uid://dwa610g8plwd8" path="res://character_body_3d.gd" id="1_gt1u7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_juqmh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_umaw4"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=249031223]
+script = ExtResource("1_gt1u7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=82629849]
+shape = SubResource("CapsuleShape3D_juqmh")
+
+[node name="Visual" type="Node3D" parent="." unique_id=754282018]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visual" unique_id=656881849]
+mesh = SubResource("CapsuleMesh_umaw4")
